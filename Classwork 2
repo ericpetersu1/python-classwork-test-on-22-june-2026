@@ -1,0 +1,31 @@
+# Function to play the number guessing game
+def play_number_game(my_favourite_number):
+    attempts = 0
+    max_attempts = 6
+
+    # Loop runs while the user still has attempts left
+    while attempts < max_attempts:
+        guess = int(input("Guess my favourite number: "))
+        attempts += 1
+
+        if guess == my_favourite_number:
+            print("You got my favourite number!")
+            return  # End the game immediately
+
+        # Hints logic for wrong guesses
+        elif abs(guess - my_favourite_number) <= 3:
+            print("😊 Close! You're within 3 numbers.")
+
+        elif guess > my_favourite_number:
+            print("📈 Too high!")
+
+        else:
+            print("📉 Too low!")
+
+        print(f"Attempts left: {max_attempts - attempts}")
+
+    # Runs if all attempts are used up
+    print("\n😢 You've run out of attempts.")
+    print("My favourite number is:", my_favourite_number)
+
+
